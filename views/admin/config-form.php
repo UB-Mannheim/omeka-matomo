@@ -26,7 +26,7 @@
         </div>
         <div class="inputs five columns omega">
             <p class="explanation">
-                <?php echo __('This is the Matomo server URL.'); ?>
+                <?php echo __('Enter the absolute HTTP or HTTPS Matomo server URL, without credentials, a query string, or a fragment.'); ?>
             </p>
             <?php echo $view->formText('matomo-url', $matomoURL); ?>
         </div>
@@ -37,7 +37,7 @@
         </div>
         <div class="inputs five columns omega">
             <p class="explanation">
-                <?php echo __('This is the site ID for this omeka instance.'); ?>
+                <?php echo __('Enter the positive whole-number Matomo site ID for this Omeka instance.'); ?>
             </p>
             <?php echo $view->formText('matomo-site-id', $matomoSiteId); ?>
         </div>
