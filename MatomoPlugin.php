@@ -12,6 +12,7 @@ class MatomoPlugin extends Omeka_Plugin_AbstractPlugin
         'config',
         'config_form',
         'public_head',
+        'public_body',
     ];
 
     /**
@@ -69,7 +70,6 @@ class MatomoPlugin extends Omeka_Plugin_AbstractPlugin
             'trackingAllSubdomains',
             'trackingGroupByDomain',
             'trackingAllAliases',
-            'trackingNoscript',
             'trackingDoNotTrack',
             'trackingDisableCookies',
             'trackingRequireConsentForCampaignTracking',
@@ -86,6 +86,40 @@ class MatomoPlugin extends Omeka_Plugin_AbstractPlugin
 
         // Main js-file:
         queue_js_file('matomo');
+    }
+
+    /**
+     * Render the image beacon in HTML so it works without JavaScript.
+     */
+    public function hookPublicBody($args): void
+    {
+        if (!get_option('trackingNoscript') || (get_option('trackingDoNotTrack') && in_array($_SERVER['HTTP_DNT'] ?? '', ['1', 'yes'], true))) {
+            return;
+        }
+        try {
+            $config = array_merge($this->validateConfiguration(get_option('matomoURL'), get_option('matomoSiteId')), $this->getTrackingOptions());
+        } catch (Omeka_Validate_Exception $e) {
+            return;
+        }
+
+        $serverUrl = new Zend_View_Helper_ServerUrl;
+        $params = ['idsite' => $config['matomoSiteId'], 'rec' => 1, 'url' => $serverUrl->serverUrl(true)];
+        if (!empty($_SERVER['HTTP_REFERER'])) {
+            $params['urlref'] = $_SERVER['HTTP_REFERER'];
+        }
+        if (get_option('trackingRequireConsentForCampaignTracking')) {
+            // Conservatively omit query strings without duplicating Matomo's campaign parser.
+            foreach (['url', 'urlref'] as $key) {
+                if (isset($params[$key])) {
+                    $params[$key] = preg_replace('/[?#].*$/s', '', $params[$key]);
+                }
+            }
+        }
+        if ($config['trackingCustomDimensionId'] !== null) {
+            $params['dimension' . $config['trackingCustomDimensionId']] = $config['trackingCustomDimensionValue'];
+        }
+        $src = $config['matomoURL'] . 'matomo.php?' . http_build_query($params, '', '&', PHP_QUERY_RFC3986);
+        echo '<noscript><img referrerpolicy="no-referrer" src="' . html_escape($src) . '" width="1" height="1" style="border:0" alt="" /></noscript>';
     }
 
     /**

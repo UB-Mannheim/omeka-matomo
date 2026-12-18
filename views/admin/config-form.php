@@ -87,7 +87,7 @@
         </div>
         <div class="inputs five columns omega">
             <p class="explanation">
-                <?php echo __('Track users with JavaScript disabled</br>'); ?>
+                <?php echo __('Record basic pageviews using a tracking image when JavaScript is disabled. Respects DoNotTrack when enabled. Query strings are omitted from image tracking when campaign tracking is disabled.'); ?>
             </p>
             <?php echo $view->formCheckbox('tracking-noscript', true , null, $trackingNoscript ? [true] : [false]); ?>
         </div>
@@ -116,12 +116,11 @@
     </div>
     <div class="tracking-do-not-track">
         <div class="two columns alpha">
-            <?php echo $view->formLabel('tracking-do-not-track', __('Enable Client-Side DoNotTrack')); ?>
+            <?php echo $view->formLabel('tracking-do-not-track', __('Respect DoNotTrack')); ?>
         </div>
         <div class="inputs five columns omega">
             <p class="explanation">
-                <?php echo __('Enable client side DoNotTrack detection.</br>'); ?>
-                <?php echo __('So tracking requests will not be sent if visitors do not wish to be tracked.</br>'); ?>
+                <?php echo __('Skip tracking when visitors enable DoNotTrack in their browser. Applies to JavaScript and image tracking.'); ?>
             </p>
             <?php echo $view->formCheckbox('tracking-do-not-track', true , null, $trackingDoNotTrack ? [true] : [false]); ?>
         </div>

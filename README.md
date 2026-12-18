@@ -26,9 +26,9 @@ This plugin integrates [Matomo Analytics](https://github.com/matomo-org/matomo) 
       - Track visitors across all subdomains
       - Prepend the site domain to the page title when tracking
       - In the "Outlinks" report, hide clicks to known alias URLs of this site
-      - Track users with JavaScript disabled (planned; not yet functional)
+      - Track users with JavaScript disabled using an image fallback
       - Set a visitor Custom Dimension using a dimension ID and fixed value
-      - Enable client side DoNotTrack detection
+      - Respect browser DoNotTrack settings
       - Disable all tracking cookies
       - Disable Campaign Parameters Tracking
       - Use custom parameter names for campaign name and keyword
@@ -37,11 +37,9 @@ This plugin integrates [Matomo Analytics](https://github.com/matomo-org/matomo) 
 
 Once configured, the plugin will automatically inject the Matomo tracking code into your Omeka site's public theme. All visitor data will be available in your Matomo dashboard.
 
-To send visitor metadata, create a **visit-scoped Custom Dimension** in Matomo
-and enter its ID and a fixed value for all visitors. Leave both fields blank to
-disable. Custom campaign fields accept parameter names, such as `campaign` and
-`keyword`; leave blank for defaults and match custom names in the
-[Matomo server configuration](https://matomo.org/faq/how-to/faq_120/).
+To send visitor metadata, create a **visit-scoped Custom Dimension** in Matomo and enter its ID and a fixed value for all visitors. Leave both fields blank to disable. Custom campaign fields accept parameter names, such as `campaign` and `keyword`; leave blank for defaults and match custom names in the [Matomo server configuration](https://matomo.org/faq/how-to/faq_120/).
+
+**Track Users Without JavaScript** records pageviews using a `<noscript>` image in the theme's `public_body` hook and respects DoNotTrack. When campaign tracking is disabled, it omits all query strings from page and referrer URLs. It does not activate when JavaScript is enabled but the tracker is blocked.
 
 ## Contributing
 

@@ -32,20 +32,4 @@ jQuery(document).ready(function () {
         g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
     })();
     // <!-- End Matomo Code -->
-
-    if(config.trackingNoscript) { // tracking-noscript
-        const noscriptEle = document.createElement('noscript');
-        const paragraphEle = document.createElement('p');
-        const imgEle = document.createElement('img');
-
-        // Set attributes for the <img> element
-        imgEle.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
-        imgEle.setAttribute('src', `${config.matomoURL}matomo.php?idsite=${config.matomoSiteId}&rec=1`);
-        imgEle.setAttribute('style', 'border:0;');
-        imgEle.setAttribute('alt', '');
-
-        paragraphEle.appendChild(imgEle);
-        noscriptEle.appendChild(paragraphEle);
-        document.body.appendChild(noscriptEle);
-    }
 });
