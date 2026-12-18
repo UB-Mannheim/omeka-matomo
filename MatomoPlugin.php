@@ -95,7 +95,7 @@ class MatomoPlugin extends Omeka_Plugin_AbstractPlugin
     }
 
     /**
-     * Validate required settings for both new submissions and existing options.
+     * Validate and normalize settings for both new submissions and existing options.
      *
      * @throws Omeka_Validate_Exception
      */
@@ -121,6 +121,6 @@ class MatomoPlugin extends Omeka_Plugin_AbstractPlugin
             throw new Omeka_Validate_Exception(__('Matomo Site ID must be a positive whole number.'));
         }
 
-        return ['matomoURL' => $url, 'matomoSiteId' => $id];
+        return ['matomoURL' => rtrim($url, '/') . '/', 'matomoSiteId' => $id];
     }
 }

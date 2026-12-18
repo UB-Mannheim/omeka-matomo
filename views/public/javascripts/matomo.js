@@ -39,7 +39,7 @@ jQuery(document).ready(function () {
 
         // Set attributes for the <img> element
         imgEle.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
-        imgEle.setAttribute('src', `${config.matomoURL}/matomo.php?idsite=${config.matomoSiteId}&rec=1`);
+        imgEle.setAttribute('src', `${config.matomoURL}matomo.php?idsite=${config.matomoSiteId}&rec=1`);
         imgEle.setAttribute('style', 'border:0;');
         imgEle.setAttribute('alt', '');
 

@@ -20,6 +20,7 @@ This plugin integrates [Matomo Analytics](https://github.com/matomo-org/matomo) 
 3. Install the plugin via the Omeka plugin panel.
 4. Configure the plugin by entering your **Matomo instance URL**  and **Site ID**.
    - Your absolute HTTP or HTTPS Matomo instance URL (e.g., `https://analytics.example.com/`), without credentials, a query string, or a fragment.
+     Subdirectory installations are supported (e.g., `https://analytics.example.com/matomo/`). The plugin adds a trailing slash automatically when needed.
    - Your positive whole-number Site ID from Matomo (found in the Matomo admin panel under **Settings > Websites**).
    - Optional: Customize tracking options:
       - Track visitors across all subdomains
