@@ -27,26 +27,23 @@ class MatomoPlugin extends Omeka_Plugin_AbstractPlugin
      */
     public function hookConfig($args): void
     {
-        // Validate both required fields before changing any saved options.
+        // Validate all text fields before changing any saved options.
         $required = $this->validateConfiguration(
             $args['post']['matomo-url'] ?? null,
             $args['post']['matomo-site-id'] ?? null
         );
-        set_option('matomoURL', $required['matomoURL']);
-        set_option('matomoSiteId', $required['matomoSiteId']);
+        $tracking = $this->getTrackingOptions($args['post']);
+        foreach (array_merge($required, $tracking) as $option => $value) {
+            set_option($option, $value ?? '');
+        }
         // Optional parameter:
-        set_option('trackingAllSubdomains', trim($args['post']['tracking-all-subdomains']));
-        set_option('trackingGroupByDomain', trim($args['post']['tracking-group-by-domain']));
-        set_option('trackingAllAliases', trim($args['post']['tracking-all-aliases']));
-        set_option('trackingNoscript', trim($args['post']['tracking-noscript']));
-        set_option('trackingVisitorCvCheck', [
-            "NAME" => trim($args['post']['tracking-visitor-cv-check-NAME']),
-            "VALUE" => trim($args['post']['tracking-visitor-cv-check-VALUE'])
-        ]); // TODO up to five!
-        set_option('trackingDoNotTrack', trim($args['post']['tracking-do-not-track']));
-        set_option('trackingDisableCookies', trim($args['post']['tracking-disable-cookies']));
-        set_option('trackingRequireConsentForCampaignTracking', trim($args['post']['tracking-require-consent-for-campaign-tracking']));
-        set_option('trackingCustomCampaignQueryParamsCheck', trim($args['post']['tracking-custom-campaign-query-params-check']));
+        set_option('trackingAllSubdomains', trim($args['post']['tracking-all-subdomains'] ?? ''));
+        set_option('trackingGroupByDomain', trim($args['post']['tracking-group-by-domain'] ?? ''));
+        set_option('trackingAllAliases', trim($args['post']['tracking-all-aliases'] ?? ''));
+        set_option('trackingNoscript', trim($args['post']['tracking-noscript'] ?? ''));
+        set_option('trackingDoNotTrack', trim($args['post']['tracking-do-not-track'] ?? ''));
+        set_option('trackingDisableCookies', trim($args['post']['tracking-disable-cookies'] ?? ''));
+        set_option('trackingRequireConsentForCampaignTracking', trim($args['post']['tracking-require-consent-for-campaign-tracking'] ?? ''));
     }
 
     /**
@@ -62,6 +59,7 @@ class MatomoPlugin extends Omeka_Plugin_AbstractPlugin
                 get_option('matomoURL'),
                 get_option('matomoSiteId')
             );
+            $config = array_merge($config, $this->getTrackingOptions());
         } catch (Omeka_Validate_Exception $e) {
             // Older saved settings may not have passed validation.
             return;
@@ -79,10 +77,6 @@ class MatomoPlugin extends Omeka_Plugin_AbstractPlugin
             $config[$option] = (bool) get_option($option);
         }
 
-        // Preserve the legacy values of the unfinished optional features.
-        $config['trackingVisitorCvCheck'] = implode(';', (array) get_option('trackingVisitorCvCheck'));
-        $config['trackingCustomCampaignQueryParamsCheck'] = (string) get_option('trackingCustomCampaignQueryParamsCheck');
-
         $json = json_encode($config, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
         if ($json === false) {
             // Do not output a partial configuration if an option has invalid UTF-8.
@@ -92,6 +86,37 @@ class MatomoPlugin extends Omeka_Plugin_AbstractPlugin
 
         // Main js-file:
         queue_js_file('matomo');
+    }
+
+    /**
+     * Read and validate optional text fields from a submission or saved options.
+     */
+    private function getTrackingOptions(?array $post = null): array
+    {
+        $options = [];
+        foreach ([
+            'trackingCampaignNameKey' => 'tracking-campaign-name-key',
+            'trackingCampaignKeywordKey' => 'tracking-campaign-keyword-key',
+            'trackingCustomDimensionId' => 'tracking-custom-dimension-id',
+            'trackingCustomDimensionValue' => 'tracking-custom-dimension-value',
+        ] as $option => $field) {
+            $value = $post === null ? (get_option($option) ?? '') : ($post[$field] ?? '');
+            if ((!is_string($value) && !is_int($value)) || !preg_match('//u', (string) $value)) {
+                throw new Omeka_Validate_Exception(__('Custom tracking fields must contain valid text.'));
+            }
+            $options[$option] = trim((string) $value);
+        }
+
+        $id = $options['trackingCustomDimensionId'];
+        if ($id !== '' && (!ctype_digit($id)
+            || filter_var($id, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) === false)) {
+            throw new Omeka_Validate_Exception(__('Custom Dimension ID must be a positive whole number.'));
+        }
+        if (($id === '') !== ($options['trackingCustomDimensionValue'] === '')) {
+            throw new Omeka_Validate_Exception(__('Enter both a Custom Dimension ID and value, or leave both blank.'));
+        }
+        $options['trackingCustomDimensionId'] = $id === '' ? null : (int) $id;
+        return $options;
     }
 
     /**

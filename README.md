@@ -26,18 +26,22 @@ This plugin integrates [Matomo Analytics](https://github.com/matomo-org/matomo) 
       - Track visitors across all subdomains
       - Prepend the site domain to the page title when tracking
       - In the "Outlinks" report, hide clicks to known alias URLs of this site
-      - Track users with JavaScript disabled
-      - Track custom variables for this visitor *
+      - Track users with JavaScript disabled (planned; not yet functional)
+      - Set a visitor Custom Dimension using a dimension ID and fixed value
       - Enable client side DoNotTrack detection
       - Disable all tracking cookies
       - Disable Campaign Parameters Tracking
-      - Use custom query parameter names for the campaign name and keyword *
-
-_(* Not working at this time)_
+      - Use custom parameter names for campaign name and keyword
 
 ## Usage
 
 Once configured, the plugin will automatically inject the Matomo tracking code into your Omeka site's public theme. All visitor data will be available in your Matomo dashboard.
+
+To send visitor metadata, create a **visit-scoped Custom Dimension** in Matomo
+and enter its ID and a fixed value for all visitors. Leave both fields blank to
+disable. Custom campaign fields accept parameter names, such as `campaign` and
+`keyword`; leave blank for defaults and match custom names in the
+[Matomo server configuration](https://matomo.org/faq/how-to/faq_120/).
 
 ## Contributing
 

@@ -13,13 +13,14 @@ jQuery(document).ready(function () {
     if(config.trackingAllSubdomains) { _paq.push(["setCookieDomain", "*." + domain]); };                       // tracking-all-subdomains
     if(config.trackingGroupByDomain) { _paq.push(["setDocumentTitle", domain + "/" + document.title]); };      // tracking-group-by-domain
     if(config.trackingAllAliases) { _paq.push(["setDomains", ["*." + domainAndPath]]);};                       // tracking-all-aliases
-    if(config.trackingVisitorCvCheck) { _paq.push(["setCustomVariable", 1, config.trackingVisitorCvCheck.NAME, config.trackingVisitorCvCheck.WERT, "visit"]); }; // tracking-visitor-cv-check
     if(config.trackingDoNotTrack) { _paq.push(["setDoNotTrack", true]); };                                     // tracking-do-not-track
     if(config.trackingDisableCookies) { _paq.push(["disableCookies"]); };                                      // tracking-do-not-track
     if(config.trackingRequireConsentForCampaignTracking) { _paq.push(["disableCampaignParameters"]); };        // tracking-require-consent-for-campaign-tracking
-    if(config.trackingCustomCampaignQueryParamsCheck) {                                                        // tracking-custom-campaign-query-params-check
-        _paq.push(["setCampaignNameKey", config.trackingCustomCampaignQueryParamsCheck.NAME]);
-        _paq.push(["setCampaignKeywordKey", config.trackingCustomCampaignQueryParamsCheck.PARAMETER]);
+    // Matomo also needs custom names to strip these parameters when campaign tracking is disabled.
+    if (config.trackingCampaignNameKey) { _paq.push(['setCampaignNameKey', config.trackingCampaignNameKey]); }
+    if (config.trackingCampaignKeywordKey) { _paq.push(['setCampaignKeywordKey', config.trackingCampaignKeywordKey]); }
+    if (config.trackingCustomDimensionId) {
+        _paq.push(['setCustomDimension', config.trackingCustomDimensionId, config.trackingCustomDimensionValue]);
     }
     _paq.push(['trackPageView']);
     _paq.push(['enableLinkTracking']);

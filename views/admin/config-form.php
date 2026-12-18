@@ -10,11 +10,9 @@
     $trackingGroupByDomain = get_option('trackingGroupByDomain');
     $trackingAllAliases = get_option('trackingAllAliases');
     $trackingNoscript = get_option('trackingNoscript');
-    $trackingVisitorCvCheck = (array) get_option('trackingVisitorCvCheck'); //TODO
     $trackingDoNotTrack = get_option('trackingDoNotTrack');
     $trackingDisableCookies = get_option('trackingDisableCookies');
     $trackingRequireConsentForCampaignTracking = get_option('trackingRequireConsentForCampaignTracking');
-    $trackingCustomCampaignQueryParamsCheck =  (array) get_option('trackingCustomCampaignQueryParamsCheck'); //TODO
 ?>
 
 <div class="field">
@@ -94,19 +92,28 @@
             <?php echo $view->formCheckbox('tracking-noscript', true , null, $trackingNoscript ? [true] : [false]); ?>
         </div>
     </div>
-    <!-- <div class="tracking-visitor-cv-check">
+    <div class="tracking-custom-dimension-id">
         <div class="two columns alpha">
-            <?php echo $view->formLabel('tracking-visitor-cv-check', __('Track Visitor Custom Variables')); ?>
+            <?php echo $view->formLabel('tracking-custom-dimension-id', __('Custom Dimension ID')); ?>
         </div>
         <div class="inputs five columns omega">
             <p class="explanation">
-                <?php echo __('Track custom variables for this visitor.</br>'); ?>
-                <?php echo __('For example, with variable name "Type" and value "Customer".</br>'); ?>
+                <?php echo __('Create a visit-scoped Custom Dimension in Matomo and enter its positive whole-number ID. Leave both dimension fields blank to disable.'); ?>
             </p>
-            <?php echo $view->formText('tracking-visitor-cv-check-NAME', $trackingVisitorCvCheck["NAME"]); ?>
-            <?php echo $view->formText('tracking-visitor-cv-check-VALUE', $trackingVisitorCvCheck["VALUE"]); ?>
+            <?php echo $view->formText('tracking-custom-dimension-id', get_option('trackingCustomDimensionId')); ?>
         </div>
-    </div> -->
+    </div>
+    <div class="tracking-custom-dimension-value">
+        <div class="two columns alpha">
+            <?php echo $view->formLabel('tracking-custom-dimension-value', __('Custom Dimension Value')); ?>
+        </div>
+        <div class="inputs five columns omega">
+            <p class="explanation">
+                <?php echo __('A fixed value sent for every visitor, for example a collection name.'); ?>
+            </p>
+            <?php echo $view->formText('tracking-custom-dimension-value', get_option('trackingCustomDimensionValue')); ?>
+        </div>
+    </div>
     <div class="tracking-do-not-track">
         <div class="two columns alpha">
             <?php echo $view->formLabel('tracking-do-not-track', __('Enable Client-Side DoNotTrack')); ?>
@@ -143,17 +150,26 @@
             <?php echo $view->formCheckbox('tracking-require-consent-for-campaign-tracking', true , null, $trackingRequireConsentForCampaignTracking ? [true] : [false]); ?>
         </div>
     </div>
-    <!-- <div class="tracking-custom-campaign-query-params-check">
+    <div class="tracking-campaign-name-key">
         <div class="two columns alpha">
-            <?php echo $view->formLabel('tracking-custom-campaign-query-params-check', __('Custom Query Parameters for Campaigns')); ?>
+            <?php echo $view->formLabel('tracking-campaign-name-key', __('Campaign Name Parameter')); ?>
         </div>
         <div class="inputs five columns omega">
             <p class="explanation">
-                <?php echo __('Use custom query parameter names for the campaign name and keyword.</br>'); ?>
-                <?php echo __('Note: Matomo will automatically detect Google Analytics parameters.</br>'); ?>
+                <?php echo __('Optional query parameter name, for example campaign. Leave blank for Matomo defaults. Match this setting in your Matomo server configuration.'); ?>
             </p>
-            <?php echo $view->formText('tracking-custom-campaign-query-params-check-NAME', $trackingCustomCampaignQueryParamsCheck["NAME"]); ?>
-            <?php echo $view->formText('tracking-custom-campaign-query-params-check-VALUE', $trackingCustomCampaignQueryParamsCheck["VALUE"]); ?>
+            <?php echo $view->formText('tracking-campaign-name-key', get_option('trackingCampaignNameKey')); ?>
         </div>
-    </div> -->
+    </div>
+    <div class="tracking-campaign-keyword-key">
+        <div class="two columns alpha">
+            <?php echo $view->formLabel('tracking-campaign-keyword-key', __('Campaign Keyword Parameter')); ?>
+        </div>
+        <div class="inputs five columns omega">
+            <p class="explanation">
+                <?php echo __('Optional query parameter name, for example keyword. Leave blank for Matomo defaults. Disabling campaign tracking also suppresses these custom parameters.'); ?>
+            </p>
+            <?php echo $view->formText('tracking-campaign-keyword-key', get_option('trackingCampaignKeywordKey')); ?>
+        </div>
+    </div>
 </div>
