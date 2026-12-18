@@ -10,8 +10,10 @@ This plugin integrates [Matomo Analytics](https://github.com/matomo-org/matomo) 
 
 ## Requirements
 
-- **Omeka Classic**: Version 2.0 or higher.
-- **Matomo Analytics**: A running instance of Matomo, either self-hosted or via Matomo Cloud.
+- **Omeka Classic**: Version 2.0 or higher
+- **PHP**: Version 7.1 or higher
+- **Matomo Analytics**: Compatibility target is version 5.1 or higher, self-hosted or via Matomo Cloud. The campaign-disabling option uses [`disableCampaignParameters()`](https://developer.matomo.org/guides/tracking-javascript), introduced in Matomo 5.1; older Matomo versions are not supported
+- **Public theme**: Must include Omeka's `public_head` hook, plus `public_body` for the no-JavaScript image fallback
 
 ## Installation
 
@@ -23,15 +25,17 @@ This plugin integrates [Matomo Analytics](https://github.com/matomo-org/matomo) 
      Subdirectory installations are supported (e.g., `https://analytics.example.com/matomo/`). The plugin adds a trailing slash automatically when needed.
    - Your positive whole-number Site ID from Matomo (found in the Matomo admin panel under **Settings > Websites**).
    - Optional: Customize tracking options:
-      - Track visitors across all subdomains
+      - Track visitors across all subdomains (experimental)
       - Prepend the site domain to the page title when tracking
-      - In the "Outlinks" report, hide clicks to known alias URLs of this site
+      - In the "Outlinks" report, hide clicks to known alias URLs of this site (experimental)
       - Track users with JavaScript disabled using an image fallback
       - Set a visitor Custom Dimension using a dimension ID and fixed value
       - Respect browser DoNotTrack settings
       - Disable all tracking cookies
       - Disable Campaign Parameters Tracking
       - Use custom parameter names for campaign name and keyword
+
+The subdomain and alias controls have known domain/path limitations. Explicit cookie-domain and alias settings are deferred to `feature/domain-alias-tracking`.
 
 ## Usage
 
