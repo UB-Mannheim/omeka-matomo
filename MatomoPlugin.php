@@ -44,7 +44,7 @@ class MatomoPlugin extends Omeka_Plugin_AbstractPlugin
             "VALUE" => trim($args['post']['tracking-visitor-cv-check-VALUE'])
         ]); // TODO up to five!
         set_option('trackingDoNotTrack', trim($args['post']['tracking-do-not-track']));
-        set_option('trackingDisableCookies', trim($args['post']['tracking-do-not-track']));
+        set_option('trackingDisableCookies', trim($args['post']['tracking-disable-cookies']));
         set_option('trackingRequireConsentForCampaignTracking', trim($args['post']['tracking-require-consent-for-campaign-tracking']));
         set_option('trackingCustomCampaignQueryParamsCheck', trim($args['post']['tracking-custom-campaign-query-params-check']));
     }
